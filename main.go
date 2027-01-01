@@ -12,7 +12,7 @@ import (
 
 	"log"
 
-	"github.com/MicrosoftStudentChapter/time-table/utils"
+	"time-table/utils"
 )
 
 func init() {
@@ -32,7 +32,6 @@ func main() {
 	json.Unmarshal([]byte(byteRes), &data)
 	defer dataFile.Close()
 	table, _ := template.ParseFiles("./templates/table.html")
-	courseNameCode, _ := template.ParseFiles("./templates/course-name-code.html")
 	errorPage, _ := template.ParseFiles("./templates/error.html")
 
 	type HomeData struct {
@@ -59,16 +58,13 @@ func main() {
 		Classes: classes,
 	}
 
-	// maintenance, _ := template.ParseFiles("./templates/maintenance.html")
 	home, _ := template.ParseFiles("./templates/home.html")
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			errorPage.Execute(w, "This page is under construction !!(404)")
 			return
 		}
-		// COMMENT/UNCOMMENT BELOW TO SWITCH BETWEEN MAINTENANCE AND HOME PAGE
 		err := home.Execute(w, h)
-		// err := maintenance.Execute(w, nil)
 		if err != nil {
 			log.Printf("Error while executing home template: %v", err)
 		}
@@ -98,11 +94,6 @@ func main() {
 			ClassName: class,
 		}
 		table.Execute(w, data)
-	})
-
-	// handler to serve add course page
-	http.HandleFunc("/course", func(w http.ResponseWriter, r *http.Request) {
-		courseNameCode.Execute(w, h)
 	})
 
 	http.HandleFunc("/api/classes", func(w http.ResponseWriter, r *http.Request) {

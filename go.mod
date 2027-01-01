@@ -1,4 +1,4 @@
-module time-table
+module github.com/MicrosoftStudentChapter/time-table
 
 go 1.20
 
